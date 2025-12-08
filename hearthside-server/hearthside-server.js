@@ -1,0 +1,57 @@
+const https = require('node:https');
+const fs = require('node:fs');
+
+const hostname = '127.0.0.1';
+const port = 3000;
+
+const options = {
+  key: fs.readFileSync('hearthside-server/key.pem'),
+  cert: fs.readFileSync('hearthside-server/cert.pem'),
+};
+
+const server = https.createServer(options, (req, res) => {
+  responsemessage = '';
+  if(req.method == "GET")
+  {
+    //Interpret message
+    responsemessage = ProcessRequest(req);
+  }else if(req.method == "POST")
+  {
+    //Interpret message
+    responsemessage = ProcessData(req);
+  }
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/plain');
+  res.end(responsemessage);
+});
+
+server.listen(port, hostname, () => {
+  console.log(`Server running at https://${hostname}:${port}/`);
+});
+
+function ProcessData(newdata) // Do we want to make these functions asynchronous?
+{
+  responsemessage = 'Data recieved.';
+  console.log('\nData Recieved:');
+  for (let i = 0; i < newrequest.rawHeaders.length; i += 2) {
+    console.log(`${newrequest.rawHeaders[i]}: ${newrequest.rawHeaders[i+1]}`);
+  }
+  return responsemessage;
+}
+
+function ProcessRequest(newrequest)
+{
+  responsemessage = 'Request recieved.';
+  console.log('\nRequest Recieved:');
+  for (let i = 0; i < newrequest.rawHeaders.length; i += 2) {
+    console.log(`${newrequest.rawHeaders[i]}: ${newrequest.rawHeaders[i+1]}`);
+  }
+  // We should define two headers: one for the message subtype, i.e. the type of data being sent or requested
+  // Another would store the ID of group.
+  return responsemessage;
+}
+
+function SendMessage(client, message)
+{
+
+}
