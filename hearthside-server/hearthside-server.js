@@ -5,18 +5,16 @@ const hostname = '127.0.0.1';
 const port = 3000;
 
 const options = {
-  key: fs.readFileSync('hearthside-server/key.pem'),
-  cert: fs.readFileSync('hearthside-server/cert.pem'),
+  key: fs.readFileSync('key.pem'),
+  cert: fs.readFileSync('cert.pem'),
 };
 
 const server = https.createServer(options, (req, res) => {
   responsemessage = '';
-  if(req.method == "GET")
-  {
+  if (req.method == "GET") {
     //Interpret message
     responsemessage = ProcessRequest(req);
-  }else if(req.method == "POST")
-  {
+  } else if (req.method == "POST") {
     //Interpret message
     responsemessage = ProcessData(req);
   }
@@ -33,25 +31,23 @@ function ProcessData(newdata) // Do we want to make these functions asynchronous
 {
   responsemessage = 'Data recieved.';
   console.log('\nData Recieved:');
-  for (let i = 0; i < newrequest.rawHeaders.length; i += 2) {
-    console.log(`${newrequest.rawHeaders[i]}: ${newrequest.rawHeaders[i+1]}`);
+  for (let i = 0; i < newdata.rawHeaders.length; i += 2) {
+    console.log(`${newdata.rawHeaders[i]}: ${newdata.rawHeaders[i + 1]}`);
   }
   return responsemessage;
 }
 
-function ProcessRequest(newrequest)
-{
+function ProcessRequest(newrequest) {
   responsemessage = 'Request recieved.';
   console.log('\nRequest Recieved:');
   for (let i = 0; i < newrequest.rawHeaders.length; i += 2) {
-    console.log(`${newrequest.rawHeaders[i]}: ${newrequest.rawHeaders[i+1]}`);
+    console.log(`${newrequest.rawHeaders[i]}: ${newrequest.rawHeaders[i + 1]}`);
   }
   // We should define two headers: one for the message subtype, i.e. the type of data being sent or requested
   // Another would store the ID of group.
   return responsemessage;
 }
 
-function SendMessage(client, message)
-{
+function SendMessage(client, message) {
 
 }
