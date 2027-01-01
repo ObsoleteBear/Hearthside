@@ -1,3 +1,8 @@
+/*
+This file will probably not be used, however it
+has functional code to access current wifi SSID.
+*/
+
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'dart:io' show Platform;
