@@ -1,15 +1,17 @@
-const https = require('node:https');
+const http = require('node:http');
+// const https = require('node:https');
 const fs = require('node:fs');
 
 const hostname = '0.0.0.0';
 const port = 3000;
 
-const options = {
-  key: fs.readFileSync('key.pem'),
-  cert: fs.readFileSync('cert.pem'),
-};
+// const options = {
+//   key: fs.readFileSync('key.pem'),
+//   cert: fs.readFileSync('cert.pem'),
+// };
 
-const server = https.createServer(options, (req, res) => {
+const server = http.createServer((req, res) => {
+  // const server = https.createServer(options, (req, res) => {
   responsemessage = '';
   if (req.method == "GET") {
     //Interpret message
