@@ -10,8 +10,8 @@ const port = 3000;
 //   cert: fs.readFileSync('cert.pem'),
 // };
 
+// const server = https.createServer(options, (req, res) => {
 const server = http.createServer((req, res) => {
-  // const server = https.createServer(options, (req, res) => {
   responsemessage = '';
   if (req.method == "GET") {
     //Interpret message
@@ -47,6 +47,13 @@ function ProcessRequest(newrequest) {
   }
   // We should define two headers: one for the message subtype, i.e. the type of data being sent or requested
   // Another would store the ID of group.
+
+  //tmp for testing
+  //-----------------------
+  responsemessage = newrequest.socket.remoteAddress;
+  //-----------------------
+
+
   return responsemessage;
 }
 
