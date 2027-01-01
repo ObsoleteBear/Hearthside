@@ -50,7 +50,7 @@ function ProcessRequest(newrequest) {
 
   //tmp for testing
   //-----------------------
-  responsemessage = newrequest.socket.remoteAddress;
+  responsemessage = getClientIp(newrequest);
   //-----------------------
 
 
@@ -59,4 +59,21 @@ function ProcessRequest(newrequest) {
 
 function SendMessage(client, message) {
 
+}
+
+
+
+
+function getClientIp(req) { // **AI generated function**
+  // Render populates true-client-ip and cf-connecting-ip via its edge proxy
+  const trueClientIp = req.headers['true-client-ip'] || req.headers['cf-connecting-ip'];
+  if (trueClientIp) return trueClientIp.trim();
+
+  // Fallback to the first entry in x-forwarded-for
+  const forwardedFor = req.headers['x-forwarded-for'];
+  if (forwardedFor) {
+    return forwardedFor.split(',')[0].trim();
+  }
+
+  return req.socket.remoteAddress;
 }
