@@ -1,0 +1,17 @@
+{
+  "groupid":1,
+  "users":{
+    "userid":"1",
+    "username":"batman",
+    "userlastseen":"192.168.1.1",
+    "userlastseentime":1798852035
+  },
+  "hubs":{
+    "hubid":1,
+    "hubname":"The Batcave",
+    "hubip":"50.4.96.27",
+    "hubuserspresent":{
+      "1":"batman"
+    }
+  }
+}
